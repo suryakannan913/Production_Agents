@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Skill Coach</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">◎</div>
+          <div>
+            <h1>AI Skill Coach</h1>
+            <p>Real-time coaching for any visually verifiable skill.</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="pill pill-live">Prototype</span>
+          <span class="pill">Video-first</span>
+          <span class="pill">LightPanda + Redis + Claude</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-input">
+          <h2>1. Tell your coach what you’re working on</h2>
+          <p class="panel-subtitle">
+            Describe any visually verifiable skill – form, shooting, body language, etc.
+          </p>
+
+          <label class="field">
+            <span class="field-label">Skill or scenario</span>
+            <input
+              id="skill-input"
+              type="text"
+              placeholder="e.g. Push-up form, free-throw shooting, technical interview posture"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Anything you want the coach to know?</span>
+            <textarea
+              id="notes-input"
+              rows="3"
+              placeholder="Optional: how it feels, where you struggle, how experienced you are, etc."
+            ></textarea>
+          </label>
+
+          <h2 class="section-spacer">2. Record or stream your attempt</h2>
+          <p class="panel-subtitle">
+            In a full build, this connects to a headless browser + video analysis pipeline.
+          </p>
+
+          <div class="video-shell">
+            <div class="video-preview" id="video-preview">
+              <div class="video-overlay">
+                <span class="video-icon">🎥</span>
+                <p>Camera preview placeholder</p>
+                <p class="video-caption">
+                  Backend evaluates against ideal technique fetched via LightPanda + Claude; Redis caches results.
+                </p>
+              </div>
+            </div>
+            <div class="video-actions">
+              <button id="start-session-btn" class="btn btn-primary">
+                Start coaching session
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-output">
+          <header class="panel-output-header">
+            <div>
+              <h2>Coaching breakdown</h2>
+              <p class="panel-subtitle" id="output-skill-label">
+                No session yet. Start a session to see feedback here.
+              </p>
+            </div>
+            <div class="score-ring" id="overall-score-shell" data-score="--">
+              <div class="score-ring-inner">
+                <span id="overall-score-value">--</span>
+                <span class="score-ring-label">Score</span>
+              </div>
+            </div>
+          </header>
+
+          <div id="output-loading" class="output-loading hidden">
+            <div class="spinner"></div>
+            <div>
+              <p class="loading-title">Running LightPanda + Claude pipeline…</p>
+              <p class="loading-subtitle">
+                Scraping technique references, normalizing cues, and generating a scored coaching breakdown.
+              </p>
+            </div>
+          </div>
+
+          <div id="output-empty" class="output-empty">
+            <p>Nothing to show yet.</p>
+            <p>Describe a skill on the left and start a coaching session.</p>
+          </div>
+
+          <div id="output-content" class="output-content hidden">
+            <section class="card">
+              <h3>Ideal technique checklist</h3>
+              <ul id="ideal-cues-list" class="cues-list"></ul>
+            </section>
+
+            <section class="card">
+              <h3>Score breakdown</h3>
+              <ul id="criteria-scores-list" class="scores-list"></ul>
+            </section>
+
+            <section class="card">
+              <h3>Coach summary</h3>
+              <p id="coaching-script"></p>
+            </section>
+
+            <section class="card card-columns">
+              <div>
+                <h3>Strengths to double-down on</h3>
+                <ul id="strengths-list" class="bullet-list"></ul>
+              </div>
+              <div>
+                <h3>High-leverage improvements</h3>
+                <ul id="improvements-list" class="bullet-list"></ul>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Generalized AI Skill Coach · Backend: LightPanda + Redis + Claude · Frontend: Vanilla JS</span>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Skill Coach</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">◎</div>
+          <div>
+            <h1>AI Skill Coach</h1>
+            <p>Real-time coaching for any visually verifiable skill.</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="pill pill-live">Prototype</span>
+          <span class="pill">Video-first</span>
+          <span class="pill">Objective feedback</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-input">
+          <h2>1. Tell your coach what you’re working on</h2>
+          <p class="panel-subtitle">
+            Examples: <span class="chip">push ups</span>
+            <span class="chip">basketball shooting</span>
+            <span class="chip">job interview body language</span>
+          </p>
+
+          <label class="field">
+            <span class="field-label">Skill or scenario</span>
+            <input
+              id="skill-input"
+              type="text"
+              placeholder="e.g. Push-up form, free-throw shooting, technical interview posture"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Anything you want the coach to know?</span>
+            <textarea
+              id="notes-input"
+              rows="3"
+              placeholder="Optional: how it feels, where you struggle, how experienced you are, etc."
+            ></textarea>
+          </label>
+
+          <h2 class="section-spacer">2. Record or stream your attempt</h2>
+          <p class="panel-subtitle">
+            This prototype focuses on the coaching loop. In a full build, this area connects to a headless browser +
+            video analysis pipeline.
+          </p>
+
+          <div class="video-shell">
+            <div class="video-preview" id="video-preview">
+              <div class="video-overlay">
+                <span class="video-icon">🎥</span>
+                <p>Camera preview placeholder</p>
+                <p class="video-caption">
+                  In the production version this shows your live video feed and pose overlays.
+                </p>
+              </div>
+            </div>
+            <div class="video-actions">
+              <button id="start-session-btn" class="btn btn-primary">
+                Start coaching session
+              </button>
+              <button id="demo-session-btn" class="btn btn-ghost">
+                Try a demo session
+              </button>
+            </div>
+          </div>
+
+          <p class="helper-text">
+            When you start a session, the backend simulates: fetching ideal technique via web search, storing it in a fast
+            cache, running an AI evaluation over your attempt, and returning a detailed but concise coaching breakdown.
+          </p>
+        </section>
+
+        <section class="panel panel-output">
+          <header class="panel-output-header">
+            <div>
+              <h2>Coaching breakdown</h2>
+              <p class="panel-subtitle" id="output-skill-label">
+                No session yet. Start a coaching session to see feedback here.
+              </p>
+            </div>
+            <div class="score-ring" id="overall-score-shell" data-score="--">
+              <div class="score-ring-inner">
+                <span id="overall-score-value">--</span>
+                <span class="score-ring-label">Score</span>
+              </div>
+            </div>
+          </header>
+
+          <div id="output-loading" class="output-loading hidden">
+            <div class="spinner"></div>
+            <div>
+              <p class="loading-title">Analyzing your technique…</p>
+              <p class="loading-subtitle">
+                Thinking through ideal cues, comparing your attempt, and assembling targeted coaching.
+              </p>
+            </div>
+          </div>
+
+          <div id="output-empty" class="output-empty">
+            <p>Nothing to show yet.</p>
+            <p>Describe a skill on the left and start a coaching session to generate personalized feedback.</p>
+          </div>
+
+          <div id="output-content" class="output-content hidden">
+            <section class="card">
+              <h3>Ideal technique checklist</h3>
+              <ul id="ideal-cues-list" class="cues-list"></ul>
+            </section>
+
+            <section class="card">
+              <h3>Score breakdown</h3>
+              <ul id="criteria-scores-list" class="scores-list"></ul>
+            </section>
+
+            <section class="card">
+              <h3>Coach summary</h3>
+              <p id="coaching-script"></p>
+            </section>
+
+            <section class="card card-columns">
+              <div>
+                <h3>Strengths to double-down on</h3>
+                <ul id="strengths-list" class="bullet-list"></ul>
+              </div>
+              <div>
+                <h3>High-leverage improvements</h3>
+                <ul id="improvements-list" class="bullet-list"></ul>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Generalized AI Skill Coach prototype · Backend: Node/Express · Frontend: Vanilla JS + custom CSS</span>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
